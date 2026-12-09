@@ -109,6 +109,7 @@ class BasketRepository:
         return result.rowcount == 1
 
     def delete_item(self, member_number, basket_date, item_name):
+        """Delete an item line and remove its basket if it becomes empty."""
         member_number, basket_date, item_name = self._validate_line(
             member_number, basket_date, item_name
         )
@@ -122,7 +123,16 @@ class BasketRepository:
         """
         with self.database:
             result = self.database.execute(sql, (member_number, basket_date, item_name))
-        return result.rowcount == 1
+            if result.rowcount != 1:
+                return False
+            self.database.execute("""
+                DELETE FROM baskets
+                WHERE member_number = ? AND basket_date = ?
+                  AND NOT EXISTS (
+                      SELECT 1 FROM basket_items AS bi WHERE bi.basket_id = baskets.basket_id
+                  )
+            """, (member_number, basket_date))
+        return True
 
     @staticmethod
     def _validate_line(member_number, basket_date, item_name):

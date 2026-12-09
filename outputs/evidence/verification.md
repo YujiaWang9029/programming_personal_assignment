@@ -2,6 +2,29 @@
 
 The end-to-end menu run used a fresh copy of the source, schema and supplied CSV. The copy started with no SQLite database. The checks ran with Python 3.12 and Matplotlib 3.9.2, using the existing local environment. After testing, the original project database had the same SHA-256 hash as before the run.
 
+## Bug fix report: removing the last item from a basket
+
+**Problem.** A basket is identified by one registered member and one shopping date. When a user deleted its last product line, the application removed the row from `basket_items` but kept its parent row in `baskets`. The transaction search then returned no products while the overview, member activity and basket-size report still counted the empty basket.
+
+**Code change.** [`BasketRepository.delete_item()`](../../basket_repository.py#L111) deletes the requested product row first. If the row exists, a second SQL statement checks whether that same member-and-date basket has any remaining product rows. The `NOT EXISTS` condition removes the parent basket only when no products remain. Both statements run inside one SQLite transaction. If the second statement fails, SQLite rolls back the item deletion. Registered members and product catalogue entries remain available for future transactions. Both the web interface and the CLI use this repository method.
+
+**Reproduction.** In a test database, create one basket for a member on `2015-07-21` containing only one unit of `candy`. Delete that item in **Transactions** or with CLI option **5**. Open the overview or run the summary again.
+
+| Observable result after deletion | Before the fix | After the fix |
+| --- | --- | --- |
+| Basket item query | No results | No results |
+| Total baskets | Still 1 | 0 |
+| Member's basket count | Still 1 | 0 |
+| Basket-size distribution | One basket of size 0 | No baskets |
+
+**Verification.** The four automated cases cover deleting a product while another product remains in the basket, deleting the last product, deleting a missing product, and rolling back if basket cleanup fails. The last-product and rollback tests failed on the original implementation. All four passed after the fix. Separate checks confirmed that the web API and CLI both show zero baskets and zero purchased units after deleting the sole product. A read-only query found no pre-existing empty baskets in the project database.
+
+Run the [regression tests](../../tests/test_basket_deletion.py) from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
 ## Executed checks
 
 | Check | Input and expected behaviour | Observed result |
@@ -19,6 +42,10 @@ The end-to-end menu run used a fresh copy of the source, schema and supplied CSV
 
 ## Evidence files
 
+- [Transactions screenshot](web-transactions.jpg). Filtering by member `1808`, product `candy` and date `2015-07-21` returned one item line with quantity 1.
+- [Recommendations screenshot](web-recommendations.jpg). The `whole milk` query returned `other vegetables` first at 222 shared baskets and `rolls/buns` second at 209. The global ranking appears alongside the item recommendations.
+- [Reports screenshot](web-reports.jpg). The web page displays the three charts for item purchase frequency, monthly basket activity and basket size distribution.
+- [Web workflow test](../../tests/test_web_workflow.py). A small uploaded CSV verifies the import, a combined filter, co-occurrence deduplication, chart generation and the exact contents of the filtered export. The same `unittest` command runs this test and the deletion regression tests.
 - [Menu inputs and actual output](menu_run.txt). Blank inputs were sent as Enter. The temporary folder path is displayed as `<staged project>`.
 - [Example SQL](example_queries.sql) and [actual SQL output](sql_results.txt). The mutation example ran on a copy and used a rollback to restore the previous quantity.
 - [Recommendation commands and actual outputs](recommendation_runs.txt).

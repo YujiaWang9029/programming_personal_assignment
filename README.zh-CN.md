@@ -58,13 +58,23 @@ macOS 或 Linux 上分别使用 `.venv/bin/python main.py`、`.venv/bin/python i
 
 菜单中，**1** 用于导入，**2** 用于筛选，**3–5** 用于管理篮子里的商品，**6–9** 用于查看统计和推荐，**10–12** 用于生成图表和导出 CSV。可以给 `main.py` 加 `--db ":memory:"` 使用临时数据库，再选 **1** 并按回车导入 CSV。小样本的商品组合排行应为 `[('bread', 'milk', 2), ('eggs', 'milk', 1)]`。增删改演示脚本使用独立的内存数据库。
 
-## 5. 文件和运行证据
+## 5. 自动化测试
+
+安装依赖后，在项目根目录运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+macOS 或 Linux 上使用 `.venv/bin/python -m unittest discover -s tests -v`。五个测试均使用临时数据库，覆盖删除修复、事务回滚、CSV 导入、筛选、推荐、生成图表和筛选导出。
+
+## 6. 文件和运行证据
 
 | 位置 | 内容 |
 | --- | --- |
 | `*.py`、`web/`、`requirements.txt` | Python 源码、网页文件和依赖。解压后请保留目录结构。 |
 | `data/Supermarket_dataset_PAI.csv`、`schema.sql` | 原始数据和建表脚本。系统可以用它们重建 SQLite 数据库。 |
 | [图表](outputs/charts/)及[清洗后的 CSV](outputs/cleaned_basket_items.csv) | 三张统计图和完整导出数据。 |
-| [验收记录](outputs/evidence/verification.md) | 实际测试结果、示例 SQL 及输出、运行记录和终端截图。 |
+| [验收记录](outputs/evidence/verification.md) | 实际测试结果、示例 SQL 及输出、网页和终端运行截图。 |
 
 首页布局参考了 [Tesco Groceries](https://www.tesco.com/shop/en-GB/)。首页照片使用 ImageGen 为本项目生成。

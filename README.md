@@ -58,13 +58,23 @@ On macOS or Linux, use `.venv/bin/python main.py`, `.venv/bin/python item_recomm
 
 In the menu, **1** imports the supplied CSV, **2** filters records, **3–5** change basket items, **6–9** display reports and recommendations, and **10–12** generate charts and CSV exports. Use `main.py --db ":memory:"` for a disposable database, then select **1** and press Enter to load the CSV. The sample ranking returns `[('bread', 'milk', 2), ('eggs', 'milk', 1)]`. The CRUD demonstration uses its own in-memory database.
 
-## 5. Files and evidence
+## 5. Automated checks
+
+Run from the project root after installing the dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+On macOS or Linux, use `.venv/bin/python -m unittest discover -s tests -v`. The five tests use temporary databases and cover the deletion fix, transaction rollback, CSV import, filtering, recommendations, chart generation and filtered export.
+
+## 6. Files and evidence
 
 | Location | Contents |
 | --- | --- |
 | `*.py`, `web/`, `requirements.txt` | Python source, web interface and dependencies. Keep the directory structure intact. |
 | `data/Supermarket_dataset_PAI.csv`, `schema.sql` | Supplied data and database schema. The program can rebuild the SQLite database from these files. |
 | [`outputs/charts/`](outputs/charts/) and [cleaned CSV](outputs/cleaned_basket_items.csv) | The three charts and complete cleaned export. |
-| [Verification notes](outputs/evidence/verification.md) | Actual results, sample SQL and outputs, run logs and a terminal screenshot. |
+| [Verification notes](outputs/evidence/verification.md) | Test results, sample SQL and outputs, and screenshots of the web and terminal interfaces. |
 
 The homepage layout draws on [Tesco Groceries](https://www.tesco.com/shop/en-GB/). The homepage photograph was generated with ImageGen for this project.
