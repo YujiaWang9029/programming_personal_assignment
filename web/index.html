@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and analyse supermarket shopping baskets.">
+  <title>Basket &amp; Co. | Supermarket analytics</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#overview" aria-label="Basket and Co. overview">
+        <span class="brand-icon" aria-hidden="true"><i></i></span><span>Basket<span class="brand-amp">&amp;</span>Co.</span>
+      </a>
+      <form class="site-search" id="site-search" role="search">
+        <label class="sr-only" for="site-item">Search for an item</label>
+        <input id="site-item" type="search" name="item" list="item-options" placeholder="Search an item, e.g. whole milk" required>
+        <button class="button primary" type="submit"><span class="search-symbol" aria-hidden="true"></span>Search</button>
+      </form>
+      <a class="header-link" href="#data"><span class="data-symbol" aria-hidden="true">▤</span> Manage data</a>
+    </div>
+    <div class="navigation">
+      <div class="shell nav-inner">
+        <nav aria-label="Main navigation">
+          <a href="#overview" aria-current="page">Overview</a>
+          <a href="#transactions">Transactions</a>
+          <a href="#recommendations">Recommendations</a>
+          <a href="#reports">Reports</a>
+        </nav>
+        <span class="dataset-state"><span class="dataset-dot" aria-hidden="true"></span><span id="dataset-label">Loading dataset</span></span>
+      </div>
+    </div>
+  </header>
+  <datalist id="item-options"></datalist>
+  <main id="workspace" class="shell workspace" tabindex="-1">
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section data-page="overview" aria-labelledby="overview-title">
+      <div class="hero">
+        <div class="hero-content">
+          <h1 id="overview-title">See what goes<br>in the basket.</h1>
+          <p>Explore shopping baskets, see what sells most often, and find the products shoppers buy together.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#transactions">Browse transactions</a>
+            <a class="button hero-link" href="#recommendations">Find product pairings</a>
+          </div>
+        </div>
+        <img src="/assets/grocery-basket.webp" alt="Green shopping basket with milk, bread, fresh vegetables and eggs" width="1586" height="992" fetchpriority="high">
+      </div>
+
+      <div class="overview-section">
+        <div class="section-heading"><h2>Dataset at a glance</h2><span id="date-range"></span></div>
+        <dl class="metrics" id="summary" aria-label="Dataset totals">
+          <div class="metric"><dt>Product units</dt><dd id="metric-item_records">–</dd></div>
+          <div class="metric"><dt>Shopping baskets</dt><dd id="metric-baskets">–</dd></div>
+          <div class="metric"><dt>Unique members</dt><dd id="metric-members">–</dd></div>
+          <div class="metric"><dt>Product types</dt><dd id="metric-items">–</dd></div>
+        </dl>
+      </div>
+
+      <div class="overview-section">
+        <h2>Explore the dataset</h2>
+        <div class="shortcuts">
+          <a class="shortcut" href="#transactions"><span class="shortcut-icon mint" aria-hidden="true">▤</span><span><strong>Find a transaction</strong><small>Filter by member, product or date.</small></span></a>
+          <a class="shortcut" href="#recommendations"><span class="shortcut-icon yellow" aria-hidden="true">✦</span><span><strong>Find product pairings</strong><small>See what shoppers buy together.</small></span></a>
+          <a class="shortcut" href="#reports"><span class="shortcut-icon lavender" aria-hidden="true">▥</span><span><strong>View basket reports</strong><small>Explore purchase trends and basket sizes.</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section data-page="transactions" aria-labelledby="transactions-title" hidden>
+      <div class="page-heading"><div><h1 id="transactions-title">Transactions</h1><p>Find a basket or manage the products recorded in it.</p></div><button id="add-record" class="button primary" type="button">Add basket item</button></div>
+      <form id="filters" class="panel filter-form">
+        <div class="filter-grid">
+          <label>Member number<input name="member" placeholder="e.g. 1808"></label>
+          <label>Product<input name="item" list="item-options" placeholder="e.g. whole milk"></label>
+          <div class="date-field"><label for="date-from">From date</label><input id="date-from" name="from" type="text" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" title="Use YYYY-MM-DD" data-calendar="Choose start date"></div>
+          <div class="date-field"><label for="date-to">To date</label><input id="date-to" name="to" type="text" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" title="Use YYYY-MM-DD" data-calendar="Choose end date"></div>
+        </div>
+        <div class="form-actions"><button class="button primary" type="submit">Apply filters</button><button id="clear-filters" class="button subtle" type="reset">Clear</button><button id="export-filtered" class="button outline push" type="button">Download CSV</button></div>
+      </form>
+      <div class="panel table-panel">
+        <div class="table-heading"><h2>Basket items</h2><span id="record-count" aria-live="polite"></span></div>
+        <div class="scroll-table"><table><thead><tr><th>Member</th><th>Basket date</th><th>Product</th><th>Quantity</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="record-rows"></tbody></table></div>
+        <div class="pagination"><button class="button outline" id="previous" type="button">Previous</button><span id="page-number" aria-live="polite"></span><button class="button outline" id="next" type="button">Next</button></div>
+      </div>
+    </section>
+
+    <section data-page="recommendations" aria-labelledby="recommendations-title" hidden>
+      <div class="page-heading"><div><h1 id="recommendations-title">Recommendations</h1><p>See how often products appeared together in the same shopping basket.</p></div></div>
+      <form id="recommend-form" class="panel inline-form">
+        <label>Product<input name="item" list="item-options" value="whole milk" required></label>
+        <button class="button primary" type="submit">Find product pairings</button>
+      </form>
+      <div class="panel-grid">
+        <div class="panel table-panel"><div class="table-heading"><h2 id="related-heading">Related products</h2></div><div class="scroll-table"><table><thead><tr><th>Product</th><th>Shared baskets</th></tr></thead><tbody id="related-rows"></tbody></table></div></div>
+        <div class="panel table-panel"><div class="table-heading"><h2>Most common pairs</h2></div><div class="scroll-table"><table><thead><tr><th>Product one</th><th>Product two</th><th>Shared baskets</th></tr></thead><tbody id="pair-rows"></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section data-page="reports" aria-labelledby="reports-title" hidden>
+      <div class="page-heading"><div><h1 id="reports-title">Basket reports</h1><p>Explore purchase frequency, monthly activity, and basket sizes.</p></div></div>
+      <p id="chart-message" hidden>Import a dataset to view charts.</p>
+      <div class="chart-grid" id="charts" hidden>
+        <article class="panel chart"><h2>Popular products</h2><a href="/api/chart/top-items" target="_blank" rel="noopener"><img data-chart="top-items" alt="Bar chart of top products by units purchased" width="1260" height="795" loading="lazy"></a></article>
+        <article class="panel chart"><h2>Monthly shopping activity</h2><a href="/api/chart/monthly" target="_blank" rel="noopener"><img data-chart="monthly" alt="Line chart of shopping basket counts by month" width="1260" height="675" loading="lazy"></a></article>
+        <article class="panel chart"><h2>Basket sizes</h2><a href="/api/chart/basket-sizes" target="_blank" rel="noopener"><img data-chart="basket-sizes" alt="Distribution of item quantities per basket" width="1260" height="675" loading="lazy"></a></article>
+      </div>
+      <div class="panel-grid report-tables">
+        <div class="panel table-panel"><div class="table-heading"><h2>Most purchased</h2></div><div class="scroll-table"><table><thead><tr><th>Product</th><th>Units</th></tr></thead><tbody id="top-rows"></tbody></table></div></div>
+        <div class="panel table-panel"><div class="table-heading"><h2>Least purchased</h2></div><div class="scroll-table"><table><thead><tr><th>Product</th><th>Units</th></tr></thead><tbody id="least-rows"></tbody></table></div></div>
+        <div class="panel table-panel"><div class="table-heading"><h2>Most active members</h2></div><div class="scroll-table"><table><thead><tr><th>Member</th><th>Baskets</th></tr></thead><tbody id="active-rows"></tbody></table></div></div>
+        <div class="panel table-panel"><div class="table-heading"><h2>Member purchases</h2></div><form class="inline-form compact" id="member-form"><label>Member number<input name="member" placeholder="e.g. 1808"></label><button class="button primary" type="submit">Find</button></form><div class="scroll-table"><table><thead><tr><th>Member</th><th>Baskets</th><th>Units</th></tr></thead><tbody id="members-rows"></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section data-page="data" aria-labelledby="data-title" hidden>
+      <div class="page-heading"><div><h1 id="data-title">Manage data</h1><p>Load a dataset or download your cleaned shopping records.</p></div></div>
+      <div class="panel-grid">
+        <form id="import-form" class="panel data-card"><h2>Import a dataset</h2><p>Choose a CSV or leave the file field empty to use the supplied dataset.</p><label>CSV file<input type="file" accept=".csv,text/csv" name="file"></label><label class="checkbox"><input type="checkbox" name="replace" value="yes"> Replace current records and manual changes</label><button class="button primary" type="submit">Import dataset</button></form>
+        <div class="panel data-card"><h2>Export cleaned records</h2><p>Download a CSV of all basket items with their member number, date, product and quantity.</p><button class="button outline" id="export-all" type="button">Download cleaned CSV</button></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="record-dialog" aria-labelledby="dialog-title">
+    <form id="record-form">
+      <h2 id="dialog-title">Add basket item</h2>
+      <p class="dialog-note" id="record-help"></p>
+      <div class="dialog-fields">
+        <label>Member number<input name="member" required></label>
+        <div class="date-field"><label for="basket-date">Basket date</label><input id="basket-date" name="date" type="text" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" title="Use YYYY-MM-DD" data-calendar="Choose basket date" required></div>
+        <label>Product<input name="item" list="item-options" required></label>
+        <label>Quantity<input name="quantity" type="number" min="1" max="2147483647" step="1" required></label>
+      </div>
+      <p id="form-error" class="notice error" role="alert" hidden></p>
+      <div class="form-actions"><button class="button primary" type="submit">Save item</button><button id="cancel-record" class="button subtle" type="button">Cancel</button></div>
+    </form>
+  </dialog>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Basket &amp; Co.</span><span>Supermarket basket analytics</span></div></footer>
+</body>
+</html>

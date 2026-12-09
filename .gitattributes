@@ -1,0 +1,2 @@
+# Preserve CSV bytes, including the original coursework data.
+*.csv -text

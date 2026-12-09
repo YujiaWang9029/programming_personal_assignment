@@ -1,0 +1,19 @@
+.venv/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.marker-run-*/
+
+# SQLite files are rebuilt from the supplied CSV and schema.
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Local course planning and report drafts.
+/PROJECT_CHECKLIST.md
+/report/

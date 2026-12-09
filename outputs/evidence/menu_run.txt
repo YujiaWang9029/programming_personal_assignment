@@ -1,0 +1,540 @@
+Command: python main.py
+Working directory: fresh copy of the project, with no pre-existing database.
+Test inputs were sent through stdin. The staging path is shown as <staged project>.
+
+Inputs (blank lines represent Enter):
+10
+1
+
+6
+7
+1808
+2
+1808
+candy
+2015-07-21
+2015-07-21
+8
+whole milk
+9
+99
+4
+1808
+2015-02-31
+3
+1808
+2015-07-21
+candy
+0
+3
+1808
+2015-07-21
+candy
+2
+4
+1808
+2015-07-21
+candy
+4
+2
+1808
+candy
+2015-07-21
+2015-07-21
+5
+1808
+2015-07-21
+candy
+5
+1808
+2015-07-21
+candy
+1
+
+
+2
+1808
+candy
+2015-07-21
+2015-07-21
+1
+
+REFRESH
+2
+1808
+candy
+2015-07-21
+2015-07-21
+10
+
+11
+1808
+candy
+2015-07-21
+2015-07-21
+12
+0
+
+Captured output:
+Database: <staged project>\data\supermarket.sqlite3
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Could not complete the action: Import basket data before generating charts.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: CSV path [Enter for supplied dataset]: Imported 14,963 baskets.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: 
+Totals
+Metric | Count
+item_records | 38765
+members | 3898
+items | 167
+baskets | 14963
+
+Most purchased items
+Item | Units purchased
+whole milk | 2502
+other vegetables | 1898
+rolls/buns | 1716
+soda | 1514
+yogurt | 1334
+
+Least purchased items
+Item | Units purchased
+kitchen utensil | 1
+preservation products | 1
+baby cosmetics | 3
+bags | 4
+frozen chicken | 5
+
+Most active members
+Member | Baskets
+1379 | 11
+2193 | 11
+2271 | 11
+3737 | 11
+4338 | 11
+
+Monthly basket activity
+Month | Baskets
+2014-01 | 665
+2014-02 | 623
+2014-03 | 608
+2014-04 | 678
+2014-05 | 711
+2014-06 | 674
+2014-07 | 680
+2014-08 | 690
+2014-09 | 651
+2014-10 | 697
+2014-11 | 647
+2014-12 | 657
+2015-01 | 622
+2015-02 | 546
+2015-03 | 573
+2015-04 | 566
+2015-05 | 617
+2015-06 | 579
+2015-07 | 578
+2015-08 | 640
+2015-09 | 549
+2015-10 | 569
+2015-11 | 604
+2015-12 | 539
+
+Basket size distribution
+Item units per basket | Baskets
+2 | 10080
+3 | 2698
+4 | 1390
+5 | 344
+6 | 175
+7 | 80
+8 | 145
+9 | 50
+11 | 1
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Member number [Enter to preview all]: Member | Baskets | Units purchased
+1808 | 4 | 10
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Leave any filter blank to skip it.
+Member number: Item name: From date [YYYY-MM-DD]: To date [YYYY-MM-DD]: Member | Date | Item | Quantity
+1808 | 2015-07-21 | candy | 1
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Item name: Related item | Shared baskets
+other vegetables | 222
+rolls/buns | 209
+soda | 174
+yogurt | 167
+sausage | 134
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Item one | Item two | Shared baskets
+other vegetables | whole milk | 222
+rolls/buns | whole milk | 209
+soda | whole milk | 174
+whole milk | yogurt | 167
+other vegetables | rolls/buns | 158
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Unknown option. Enter a number from the menu.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Member number: Basket date [YYYY-MM-DD]: Could not complete the action: Enter a valid date in YYYY-MM-DD format.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Member number: Basket date [YYYY-MM-DD]: Item name: Quantity to add: Could not complete the action: Quantity must be a positive integer.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Member number: Basket date [YYYY-MM-DD]: Item name: Quantity to add: Item added.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Member number: Basket date [YYYY-MM-DD]: Item name: New quantity: Quantity updated.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Leave any filter blank to skip it.
+Member number: Item name: From date [YYYY-MM-DD]: To date [YYYY-MM-DD]: Member | Date | Item | Quantity
+1808 | 2015-07-21 | candy | 4
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Member number: Basket date [YYYY-MM-DD]: Item name: Item deleted.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Member number: Basket date [YYYY-MM-DD]: Item name: No matching item was found in that basket.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: CSV path [Enter for supplied dataset]: Refreshing replaces the current database data and any manual edits.
+Type REFRESH to confirm, or press Enter to cancel: Refresh cancelled.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Leave any filter blank to skip it.
+Member number: Item name: From date [YYYY-MM-DD]: To date [YYYY-MM-DD]: No results.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: CSV path [Enter for supplied dataset]: Refreshing replaces the current database data and any manual edits.
+Type REFRESH to confirm, or press Enter to cancel: Imported 14,963 baskets.
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Leave any filter blank to skip it.
+Member number: Item name: From date [YYYY-MM-DD]: To date [YYYY-MM-DD]: Member | Date | Item | Quantity
+1808 | 2015-07-21 | candy | 1
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Saved charts:
+<staged project>\outputs\charts\top_items.png
+<staged project>\outputs\charts\monthly_baskets.png
+<staged project>\outputs\charts\basket_sizes.png
+Open the charts now? [y/N]: 
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Leave any filter blank to skip it.
+Member number: Item name: From date [YYYY-MM-DD]: To date [YYYY-MM-DD]: Exported 1 item lines to <staged project>\outputs\filtered_basket_items.csv
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: Exported 38,006 item lines to <staged project>\outputs\cleaned_basket_items.csv
+
+Supermarket Basket Analytics
+1. Import or refresh dataset
+2. View or filter cleaned records
+3. Add a basket item
+4. Update an item quantity
+5. Delete a basket item
+6. Show summary reports
+7. Show purchases by member
+8. Recommend related items
+9. Show common item pairs
+10. Generate and view charts
+11. Export filtered records to CSV
+12. Export all cleaned records to CSV
+0. Exit
+Choose an option: 

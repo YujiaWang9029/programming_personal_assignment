@@ -1,0 +1,11 @@
+python item_recommendations.py --sample
+Recommendations for milk: [('bread', 2), ('eggs', 1)]
+
+python item_recommendations.py --sample --pairs
+Most common item pairs: [('bread', 'milk', 2), ('eggs', 'milk', 1)]
+
+python item_recommendations.py "whole milk"
+Recommendations for whole milk: [('other vegetables', 222), ('rolls/buns', 209), ('soda', 174), ('yogurt', 167), ('sausage', 134)]
+
+python item_recommendations.py --pairs
+Most common item pairs: [('other vegetables', 'whole milk', 222), ('rolls/buns', 'whole milk', 209), ('soda', 'whole milk', 174), ('whole milk', 'yogurt', 167), ('other vegetables', 'rolls/buns', 158)]
