@@ -25,6 +25,19 @@ Run the [regression tests](../../tests/test_basket_deletion.py) from the project
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
+## SQL parameters and input validation
+
+The [record query](../../basket_repository.py#L34) builds SQL from predefined filter clauses and passes filter values separately to SQLite through `execute(sql, parameters)`. The item-name filter uses `i.item_name = ?`. This keeps the input in the query parameter rather than treating it as SQL syntax.
+
+| Case | Expected and observed result |
+| --- | --- |
+| Add `Baker's Bread` and `milk` to the same basket, then filter for `Baker's Bread`. | The API returned `200` and only the normalised `baker's bread` row, with its apostrophe intact and a quantity of 2. |
+| Update the quantity to zero or search with a start date after the end date. | Both requests returned `400`. Re-running the record query returned the original rows and quantities. |
+| Replace the dataset using a CSV containing a valid row followed by an invalid date. | The upload returned `400`. The application rejected the CSV before replacing any database records, and the original rows remained queryable. |
+| Supply a non-numeric, empty, zero or negative page number. | Before the fix, non-numeric and empty values silently fell back to page 1. After the fix, all invalid cases returned `400` with a clear error. Omitting the parameter still selected page 1, and an explicit page 2 was accepted. |
+
+All nine automated tests passed after the pagination fix. The apostrophe case checks literal input and exact filtering behaviour. The code's parameter binding is the basis for the SQL injection prevention explanation.
+
 ## Executed checks
 
 | Check | Input and expected behaviour | Observed result |
@@ -45,7 +58,7 @@ Run the [regression tests](../../tests/test_basket_deletion.py) from the project
 - [Transactions screenshot](web-transactions.jpg). Filtering by member `1808`, product `candy` and date `2015-07-21` returned one item line with quantity 1.
 - [Recommendations screenshot](web-recommendations.jpg). The `whole milk` query returned `other vegetables` first at 222 shared baskets and `rolls/buns` second at 209. The global ranking appears alongside the item recommendations.
 - [Reports screenshot](web-reports.jpg). The web page displays the three charts for item purchase frequency, monthly basket activity and basket size distribution.
-- [Web workflow test](../../tests/test_web_workflow.py). A small uploaded CSV verifies the import, a combined filter, co-occurrence deduplication, chart generation and the exact contents of the filtered export. The same `unittest` command runs this test and the deletion regression tests.
+- [Web workflow and input validation tests](../../tests/test_web_workflow.py). A small uploaded CSV verifies import, a combined filter, co-occurrence deduplication, chart generation and the filtered export. The same `unittest` command runs the input validation and deletion regression tests.
 - [Menu inputs and actual output](menu_run.txt). Blank inputs were sent as Enter. The temporary folder path is displayed as `<staged project>`.
 - [Example SQL](example_queries.sql) and [actual SQL output](sql_results.txt). The mutation example ran on a copy and used a rollback to restore the previous quantity.
 - [Recommendation commands and actual outputs](recommendation_runs.txt).

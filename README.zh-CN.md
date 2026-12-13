@@ -66,7 +66,7 @@ macOS 或 Linux 上分别使用 `.venv/bin/python main.py`、`.venv/bin/python i
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-macOS 或 Linux 上使用 `.venv/bin/python -m unittest discover -s tests -v`。五个测试均使用临时数据库，覆盖删除修复、事务回滚、CSV 导入、筛选、推荐、生成图表和筛选导出。
+macOS 或 Linux 上使用 `.venv/bin/python -m unittest discover -s tests -v`。九个测试均使用临时数据库，覆盖删除、事务回滚、CSV 导入、筛选及含撇号的商品名、输入校验、推荐、图表和筛选导出。
 
 ## 6. 文件和运行证据
 

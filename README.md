@@ -66,7 +66,7 @@ Run from the project root after installing the dependencies:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-On macOS or Linux, use `.venv/bin/python -m unittest discover -s tests -v`. The five tests use temporary databases and cover the deletion fix, transaction rollback, CSV import, filtering, recommendations, chart generation and filtered export.
+On macOS or Linux, use `.venv/bin/python -m unittest discover -s tests -v`. The nine tests use temporary databases and cover deletion, transaction rollback, CSV import, filtering and literal product names, input validation, recommendations, chart generation and filtered export.
 
 ## 6. Files and evidence
 

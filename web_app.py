@@ -96,9 +96,13 @@ def create_app(database_path=DEFAULT_DB):
 
     @app.get("/api/records")
     def records():
-        page = request.args.get("page", default=1, type=int)
+        page_error = "Page number must be a positive integer."
+        try:
+            page = int(request.args.get("page", "1"))
+        except ValueError as error:
+            raise ValueError(page_error) from error
         if page < 1:
-            raise ValueError("Page number must be at least 1.")
+            raise ValueError(page_error)
         rows = BasketRepository(database()).find_item_lines(**record_filters())
         first = (page - 1) * PAGE_SIZE
         return jsonify(rows=rows[first:first + PAGE_SIZE], total=len(rows), page=page, page_size=PAGE_SIZE)
